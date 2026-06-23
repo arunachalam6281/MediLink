@@ -1,197 +1,277 @@
-# MediLink - Full-Stack Telemedicine Mobile Application
+# 🏥 MediLink
 
-MediLink is a production-ready, full-stack telemedicine platform designed to connect patients with specialized doctors. The project features a REST API backend built on Spring Boot 3, Spring Security, JWT, JPA, and MySQL, alongside a cross-platform mobile frontend developed in React Native (Expo).
+MediLink is a full-stack healthcare appointment booking platform that connects patients and doctors through a secure mobile application.
 
----
-
-## Technical Architecture
-
-```
-                 +-----------------------------------------+
-                 |            React Native (Expo)          |
-                 |               Mobile Client             |
-                 +--------------------+--------------------+
-                                      |
-                                      | HTTP REST / JSON
-                                      | (JWT in Header)
-                                      v
-                 +--------------------+--------------------+
-                 |            Spring Boot 3 REST           |
-                 |               API Service               |
-                 +--------------------+--------------------+
-                                      |
-                                      | JPA / Hibernate
-                                      v
-                 +--------------------+--------------------+
-                 |                  MySQL                  |
-                 |                 Database                |
-                 +-----------------------------------------+
-```
+Patients can search for doctors, book appointments, and view prescriptions. Doctors can manage appointments, update availability, and provide prescriptions. Administrators can manage users and monitor the platform.
 
 ---
 
-## Key Features
+## 🚀 Features
 
-- **Dynamic Role-Based Navigation**: RootNavigator automatically mounts specific portal tabs based on whether the logged-in credentials belong to a Patient, a Doctor, or an Administrator.
-- **Secure Authentication**: Stateless session security using JWT. Passwords are encrypted on register using the BCrypt hashing algorithm.
-- **Patient Module**: View/update profiles, search active medical practitioners, request appointments, and view complete history records.
-- **Doctor Portal**: Manage consultation requests (accept or reject), set available consultation hours, and prescribe diagnoses (marking appointments as completed).
-- **Admin Control Center**: Monitor enrolled patients, view registered doctors, manage account locks, and view metrics (earnings, count summaries).
-- **Global Error Handler**: Converts validations (`@Valid`) and resource errors into uniform JSON messages.
+### 👨‍⚕️ Patient Features
+
+* User Registration & Login
+* Secure JWT Authentication
+* View and Update Profile
+* Search Available Doctors
+* Book Appointments
+* View Appointment History
+* View Prescriptions
+
+### 🩺 Doctor Features
+
+* Doctor Registration & Login
+* Manage Professional Profile
+* Update Availability
+* Accept or Reject Appointments
+* Add Prescriptions
+* View Consultation History
+
+### 👨‍💼 Admin Features
+
+* Manage Doctors
+* Manage Patients
+* View All Appointments
+* Monitor Platform Statistics
 
 ---
 
-## Technologies Used
-
-### Backend
-- **Core**: Java 17, Spring Boot 3.3.0
-- **Security**: Spring Security, JWT (jjwt), BCrypt
-- **Database Access**: Spring Data JPA, Hibernate, MySQL Connector
-- **Tooling**: Maven, Lombok, Jakarta Validation
+## 🛠️ Technology Stack
 
 ### Frontend
-- **Framework**: React Native, Expo v51.0.0
-- **Routing**: React Navigation (Stack, Bottom Tabs)
-- **HTTP Client**: Axios (incorporating request & response interceptors)
-- **Local Storage**: AsyncStorage
+
+* React Native
+* Expo
+* React Navigation
+* Axios
+* AsyncStorage
+
+### Backend
+
+* Java 17
+* Spring Boot
+* Spring Security
+* JWT Authentication
+* JPA / Hibernate
+
+### Database
+
+* MySQL
+
+### Tools
+
+* Maven
+* Git
+* GitHub
+* Postman
 
 ---
 
-## Relational Database Schema Design
+## 📂 Project Structure
 
+```text
+MediLink
+│
+├── backend
+│   ├── controller
+│   ├── service
+│   ├── repository
+│   ├── entity
+│   ├── dto
+│   └── security
+│
+├── frontend
+│   ├── screens
+│   ├── navigation
+│   ├── context
+│   ├── services
+│   ├── components
+│   └── theme
+│
+└── README.md
 ```
-    +---------------+
-    |     roles     |
-    +---------------+
-    | id (PK)       |<---------------+
-    | name (Unique) |                | Many-to-One
-    +---------------+                |
-                                     |
-    +---------------+        +-------+-------+
-    |   patients    |        |     users     |
-    +---------------+        +---------------+
-    | id (PK)       |        | id (PK)       |
-    | user_id (FK)  |=======>| email (Unique)|
-    | dob           | 1-to-1 | password      |
-    | gender        |        | full_name     |
-    | blood_group   |        | phone         |
-    | history (text)|        | role_id (FK)  |
-    | emergency     |        +---------------+
-    +-------+-------+                ^
-            |                        | 1-to-1
-            | One-to-Many            |
-            v                        |
-    +-------+-------+        +-------+-------+
-    | appointments  |        |    doctors    |
-    +---------------+        +---------------+
-    | id (PK)       |        | id (PK)       |
-    | patient_id(FK)|        | user_id (FK)  |======+
-    | doctor_id (FK)|<=======| specialization|      |
-    | date          |        | fee           |      | One-to-Many
-    | status        |        | experience    |      |
-    | symptoms      |        | availability  |      |
-    | prescription  |        | status        |      |
-    +---------------+        +---------------+      |
-            ^                                       |
-            +---------------------------------------+
-```
 
 ---
 
-## REST API Overview
+## 🔐 Authentication
 
-For complete details, see [API_DOCUMENTATION.md](file:///s:/MediLink/API_DOCUMENTATION.md).
+* JWT Token Based Authentication
+* Role Based Access Control (RBAC)
+* Secure Password Encryption using BCrypt
 
-| Base Route | Method | Access Role | Description |
-|---|---|---|---|
-| `/api/auth/register` | `POST` | PermitAll | Register new Patient or Doctor accounts |
-| `/api/auth/login` | `POST` | PermitAll | Authenticate user and return JWT |
-| `/api/patients/{id}` | `GET` / `PUT` | PATIENT, ADMIN | View and update patient profile details |
-| `/api/doctors` | `GET` | PATIENT, ADMIN | List active doctors for booking |
-| `/api/doctors/{id}/availability` | `PUT` | DOCTOR, ADMIN | Update doctor availability hours |
-| `/api/appointments` | `POST` | PATIENT, ADMIN | Book a new consultation request |
-| `/api/appointments/{id}/prescription` | `PUT` | DOCTOR, ADMIN | Submit prescription and complete appointment |
-| `/api/admin/dashboard/stats` | `GET` | ADMIN | View dashboard financial and count metrics |
+Roles:
+
+* PATIENT
+* DOCTOR
+* ADMIN
 
 ---
 
-## Installation & Running Instructions
+## ⚙️ Backend Setup
 
 ### Prerequisites
-- Java JDK 17
-- Node.js (v18+)
-- MySQL Server
 
-### Step 1: Clone the repository
+* Java 17+
+* Maven
+* MySQL
+
+### 1. Clone Repository
+
 ```bash
-git clone https://github.com/yourusername/medilink.git
-cd medilink
+git clone https://github.com/YOUR_USERNAME/MediLink.git
 ```
 
-### Step 2: Database Setup
-1. Log in to MySQL command prompt or Workbench.
-2. Initialize database:
-   ```sql
-   CREATE DATABASE medilink_db;
-   ```
-3. Default tables will be auto-generated by Hibernate. Standard roles (`ROLE_PATIENT`, `ROLE_DOCTOR`, `ROLE_ADMIN`) will seed automatically on start.
+### 2. Navigate to Backend
 
-### Step 3: Run Spring Boot Backend
-1. Edit configurations in [application.properties](file:///s:/MediLink/backend/src/main/resources/application.properties) if database logins vary.
-2. Navigate to backend directory and compile packages:
-   ```bash
-   cd backend
-   mvn spring-boot:run
-   ```
-3. Backend service launches on port `8080`.
-
-### Step 4: Run Mobile Frontend
-1. Navigate to frontend folder and install dependencies:
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-2. Launch the Metro bundler:
-   ```bash
-   npm run start
-   ```
-3. Open simulator (press `a` for Android, `i` for iOS) or scan the QR code using the Expo Go mobile client.
-
----
-
-## Deployment Summary
-For detailed instructions, see [DEPLOYMENT_GUIDE.md](file:///s:/MediLink/DEPLOYMENT_GUIDE.md).
-- **Backend**: Containerize using Docker and host on Railway, AWS, or Render.
-- **Frontend**: Package into an `.apk` file using Expo Application Services (EAS).
-
----
-
-## Future Enhancements
-- **Video Consultations**: Integrate WebRTC APIs to enable real-time video calls inside the app.
-- **Chat Engine**: Enable text messaging between doctors and patients using WebSockets.
-- **Stripe Payments**: Process consultation fee transactions securely before booking confirmations.
-
----
-
-## Screenshots Placeholder
-Below are typical workflows for the MediLink application:
-
+```bash
+cd backend
 ```
-+---------------------------+       +---------------------------+
-|      Patient Portal       |       |      Doctor Dashboard     |
-+---------------------------+       +---------------------------+
-| Welcome, Alice            |       | Dr. John Doe (Cardiology) |
-|                           |       |                           |
-| Upcoming Consultation:    |       | Pending Requests:         |
-| Dr. John Doe (10:30 AM)   |       | - Alice Smith  [Accept]   |
-|                           |       |                [Reject]   |
-| [Find Doctor] [History]   |       |                           |
-+---------------------------+       +---------------------------+
+
+### 3. Configure Database
+
+Update `application.properties`
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/medilink
+spring.datasource.username=root
+spring.datasource.password=your_password
+```
+
+### 4. Run Backend
+
+```bash
+mvn spring-boot:run
+```
+
+Backend runs on:
+
+```text
+http://localhost:8080
 ```
 
 ---
 
-## Author
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Profile](https://linkedin.com/in/yourprofile)
+## 📱 Frontend Setup
+
+### Prerequisites
+
+* Node.js
+* Expo CLI
+
+### 1. Navigate to Frontend
+
+```bash
+cd frontend
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Start Application
+
+```bash
+npm start
+```
+
+or
+
+```bash
+npx expo start
+```
+
+### 4. Run on Device
+
+* Scan QR code using Expo Go app
+* Or run Android Emulator
+
+---
+
+## 📸 Application Screenshots
+
+### Authentication
+
+<p align="center">
+  <img src="screenshots/Login Page.png" width="250"/>
+  <img src="screenshots/Patient Registration.png" width="250"/>
+  <img src="screenshots/Doctor Registration.png" width="250"/>
+</p>
+
+### Patient Module
+
+<p align="center">
+  <img src="screenshots/Patient Dashboard.png" width="250"/>
+  <img src="screenshots/Patient Profile.png" width="250"/>
+  <img src="screenshots/Appointment Booking.png" width="250"/>
+</p>
+
+### Doctor Module
+
+<p align="center">
+  <img src="screenshots/Doctor Dashboard.png" width="250"/>
+  <img src="screenshots/Doctor Profile.png" width="250"/>
+</p>
+
+---
+
+## 📌 API Highlights
+
+### Authentication
+
+```http
+POST /api/auth/register
+POST /api/auth/login
+```
+
+### Doctors
+
+```http
+GET /api/doctors
+GET /api/doctors/{id}
+PUT /api/doctors/{id}
+```
+
+### Appointments
+
+```http
+POST /api/appointments
+GET /api/appointments/{id}
+PUT /api/appointments/{id}/cancel
+```
+
+---
+
+## 🎯 Future Enhancements
+
+* Video Consultation
+* Online Payment Integration
+* Push Notifications
+* Medical Report Upload
+* AI Health Assistant
+* Multi-language Support
+
+---
+
+## 👨‍💻 Author
+
+**Arunachalam R R**
+
+Software Engineering Student
+
+GitHub: https://github.com/arunachalam6281
+
+---
+
+## ⭐ Project Outcome
+
+MediLink demonstrates full-stack development skills including:
+
+* REST API Development
+* Spring Security & JWT
+* Database Design
+* React Native Mobile Development
+* State Management
+* Role-Based Authorization
+* Frontend–Backend Integration
