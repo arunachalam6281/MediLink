@@ -1,0 +1,65 @@
+# ==========================================
+# MediLink Repository Ignore Rules
+# ==========================================
+
+# Spring Boot Maven artifacts
+backend/target/
+backend/pom.xml.tag
+backend/pom.xml.releaseBackup
+backend/pom.xml.next
+backend/release.properties
+backend/dependency-reduced-pom.xml
+backend/buildNumber.properties
+backend/.mvn/timing.properties
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Log files
+backend/logs/
+*.log
+log.txt
+
+# React Native & Expo Exclusions
+frontend/node_modules/
+frontend/.expo/
+frontend/dist/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.expo-shared/
+frontend/web-build/
+
+# Compiled Java class files
+*.class
+
+# Mobile native build outputs (if prebuilt)
+frontend/android/build/
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/ios/build/
+frontend/ios/Pods/
+
+# Environment configs & local secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/src/main/resources/application-local.properties
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# IDE configuration files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.metadata/
+*.sublime-project
+*.sublime-workspace
